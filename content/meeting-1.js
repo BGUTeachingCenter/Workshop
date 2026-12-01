@@ -100,6 +100,7 @@ export default {
             "לחיצה כפולה על הקובץ. הוא ייפתח בדפדפן - זה הכלי שלך."
           ]
         },
+        { kind: "more", label: "🍎 עובדים על Mac? כך שומרים את הקובץ ב־TextEdit", html: "<p>ב־Mac, TextEdit שומר כברירת מחדל <b>טקסט מעוצב</b> ולא קובץ פשוט. כך שומרים נכון:</p><ol><li>פתיחת <b>TextEdit</b> (<code>Cmd+Space</code>, הקלדת <code>TextEdit</code>) ← <b>New Document</b>.</li><li><b>לפני ההדבקה:</b> בתפריט <b>Format</b> ← <b>Make Plain Text</b> (או <code>Shift+Cmd+T</code>).</li><li>הדבקת הקוד (<code>Cmd+V</code>).</li><li><b>File</b> ← <b>Save</b>, ובשם הקובץ: <code>tool.html</code>. אם יש תיבה <b>If no extension is provided, use .txt</b> - להוריד ממנה את הסימון.</li><li>אם מופיעה שאלה על הסיומת - לבחור <b>Use .html</b>.</li></ol><p>לחיצה כפולה על הקובץ ב־Finder צריכה לפתוח אותו בדפדפן. אם הוא נפתח שוב ב־TextEdit: לחיצה ימנית ← <b>Open With</b> ← הדפדפן (Chrome / Safari).</p>" },
         {
           kind: "selfcheck",
           label: "בדיקה עצמית",
@@ -121,6 +122,7 @@ export default {
       ],
       blocks: [
         { kind: "text", html: "יש לפתוח את הקובץ בעורך הטקסט. לכל חלק אפשר ללחוץ <code>Ctrl+F</code> ולחפש את המילה המודגשת - כך אפשר לראות איפה הוא יושב בקוד." },
+        { kind: "more", label: "🍎 עובדים על Mac? כך פותחים את הקובץ כקוד ב־TextEdit", html: "<p>ב־Mac, TextEdit פותח קובץ HTML <b>כדף מעוצב</b> ולא כקוד. צריך לשנות הגדרה אחת - <b>פעם אחת בלבד</b>:</p><ol><li>פתיחת <b>TextEdit</b>: <code>Cmd+Space</code>, הקלדת <code>TextEdit</code> ו־Enter. אם נפתח חלון לבחירת קובץ - <b>Cancel</b>.</li><li>בתפריט העליון: <b>TextEdit</b> ← <b>Settings</b> (בגרסאות ישנות: <b>Preferences</b>).</li><li>מעבר ללשונית <b>Open and Save</b>.</li><li>סימון ✓ ליד <b>Display HTML files as HTML code instead of formatted text</b>, וסגירת החלון.</li><li>עכשיו פותחים את הקובץ: <b>File</b> ← <b>Open</b> ← בחירת <code>tool.html</code>. או ב־Finder: לחיצה ימנית על הקובץ ← <b>Open With</b> ← <b>TextEdit</b>.</li></ol><p>החיפוש ב־Mac הוא <code>Cmd+F</code> (במקום <code>Ctrl+F</code>). אחרי שינוי - <code>Cmd+S</code> לשמירה, ורענון הדף בדפדפן.</p><p><b>נפתח קובץ ריק או מעוצב?</b> סוגרים אותו בלי לשמור, בודקים שהסימון בשלב 4 נשמר, ופותחים שוב.</p>" },
         { kind: "task", label: "head · מידע והגדרות", html: "כאן נמצאים מידע והגדרות על הדף - כמו כותרת החלון, קידוד וקישורים. חיפוש: <code>&lt;head&gt;</code>" },
         { kind: "task", label: "body · מה רואים", html: "כאן נמצא התוכן שמופיע על המסך - כמו כותרות, טקסט וכפתורים. חיפוש: <code>&lt;body&gt;</code>" },
         { kind: "task", label: "CSS · איך זה מעוצב", html: "כאן נקבעים הצבעים, הגדלים והמרווחים. חיפוש: <code>&lt;style&gt;</code>" },
@@ -174,6 +176,43 @@ export default {
           items: [
             "הקובץ מופיע בקורס כמשאב.",
             "לחיצה עליו פותחת את הכלי."
+          ]
+        }
+      ]
+    },
+    {
+      id: "m1-scorm",
+      title: "אורזים כ־SCORM ומעלים למודל",
+      lead: "",
+      slides: [
+        { title: "קובץ או פעילות?", body: "העלינו את הכלי כ<b>קובץ</b>. הוא נפתח, אבל Moodle לא יודע מה נעשה בו.<br>אם אורזים אותו בפורמט לימודי בשם <b>SCORM</b>, מודל מזהה אותו כ<b>פעילות</b> - ויודע לדווח על כניסה ועל השלמה." },
+        { title: "מה זה SCORM?", body: "SCORM הוא תקן לאריזת פעילות לימודית.<br>החבילה כוללת את קובץ הכלי וקובץ הוראות שמספר ל־Moodle איך לפתוח אותו ואיך לזהות השלמה." },
+        { title: "מה יש בחבילה?", body: "<ul><li>הכלי עצמו - קובץ ה־HTML</li><li>קובץ <code>imsmanifest.xml</code> שמתאר את החבילה</li><li>קוד קטן שמדווח ל־Moodle על השלמה</li></ul>בסוף כל אלה נארזים יחד בקובץ ZIP אחד." },
+        { title: "מה נעשה ביחידה?", body: "<ol><li>נבקש מה־AI לארוז את הכלי כחבילת SCORM</li><li>נוריד את קובץ ה־ZIP</li><li>נעלה אותו כפעילות SCORM ב־Moodle</li><li>נפתח את הפעילות ונבדוק אותה</li></ol>" }
+      ],
+      blocks: [
+        { kind: "text", html: "SCORM היא אריזה שמודל יודע לקרוא כפעילות לימודית - וגם לדווח על השלמה שלה. נבקש מה־AI, באותה שיחה שבה נבנה הכלי, לארוז אותו." },
+        {
+          kind: "prompt",
+          label: "בקשה ל־AI",
+          code: "המשימה: לארוז את הכלי שבנינו (קובץ ה־HTML) כחבילת SCORM 1.2.\nליצור imsmanifest.xml מתאים, לכלול את כל הקבצים,\nולסמן את הפעילות כ'הושלמה' כשהיא נפתחת.\nאני רוצה לקבל קובץ zip מוכן להורדה ולהעלאה למודל.",
+          note: "השיחה נסגרה? אפשר לפתוח שיחה חדשה, להדביק את הקוד של tool.html ואחריו את הבקשה."
+        },
+        {
+          kind: "steps",
+          items: [
+            "בקשו מה־AI לארוז כ־SCORM (הפרומפט למעלה), והורדת קובץ ה־zip.",
+            "במודל, במצב עריכה: <b>הוספת משאב או פעילות</b> ← <b>חבילת SCORM</b>.",
+            "גררו את קובץ ה־zip, שמירה, ולחצו על הפעילות כדי לבדוק שהכלי נפתח."
+          ]
+        },
+        { kind: "text", html: "<b>ה־AI לא נותן קובץ להורדה?</b> אפשר לבקש ממנו במפורש: ״קובץ zip להורדה״." },
+        {
+          kind: "selfcheck",
+          label: "בדיקה עצמית",
+          items: [
+            "הפעילות מופיעה בקורס כ־SCORM.",
+            "פתיחה שלה מריצה את הכלי."
           ]
         }
       ]

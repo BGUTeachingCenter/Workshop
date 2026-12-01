@@ -139,6 +139,14 @@ const renderers = {
     return n;
   },
 
+  // כפתור שנפתח להסבר מפורט (למשל "משתמשי Mac"). label = הכיתוב על הכפתור, html = התוכן.
+  more: (b) => {
+    const n = el("details", "b-more");
+    n.append(el("summary", null, b.label || "הסבר מפורט"));
+    n.append(el("div", "b-more-body", b.html));
+    return n;
+  },
+
   pause: (b) => {
     const n = el("div", "b-pause");
     n.append(el("strong", null, b.title || "נקודת עצירה"));

@@ -208,6 +208,16 @@ button.unit-row-inner:hover { border-color: var(--accent); border-inline-start-c
 .b-prompt-box, .b-code { }
 .b-note { margin-top: 8px; font-size: .86rem; color: var(--muted); }
 .b-note.b-filled { color: var(--ok); font-weight: 600; }
+.b-more { border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); }
+.b-more summary { cursor: pointer; list-style: none; padding: 12px 16px; font-weight: 700; color: var(--accent-ink); display: flex; align-items: center; gap: 8px; }
+.b-more summary::-webkit-details-marker { display: none; }
+.b-more summary::after { content: "▾"; margin-inline-start: auto; transition: transform .2s; }
+.b-more[open] summary::after { transform: rotate(180deg); }
+.b-more[open] summary { border-bottom: 1px solid var(--border); }
+.b-more-body { padding: 12px 18px 16px; }
+.b-more-body ol { margin: .5em 0; padding-inline-start: 1.3em; display: flex; flex-direction: column; gap: .45em; }
+.b-more-body p + p, .b-more-body ol + p { margin-top: .6em; }
+.b-more-body code { background: var(--accent-tint); color: var(--accent-ink); padding: 1px 6px; border-radius: 5px; font-size: .88em; direction: ltr; display: inline-block; }
 .codebox pre mark.b-fill { background: #fff3b0; color: #3a2e00; border-radius: 4px; padding: 0 3px; box-shadow: 0 0 0 1px #e6cf5c; }
 .codebox pre .b-slot { border: 1px dashed currentColor; border-radius: 4px; padding: 0 3px; opacity: .85; }
 .b-answer.short { min-height: 0; height: auto; }
