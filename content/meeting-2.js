@@ -74,8 +74,8 @@ export default {
               blocks: [
                 { kind: "steps", items: [
                   "כניסה ל־<code>claude.ai/code</code> והתחברות עם חשבון ה־Claude.",
-                  "מופיעה בקשה לחבר את GitHub - לחיצה עליה. נפתח דף של GitHub: אישור (<b>Authorize</b>), וחזרה לבד ל־Claude.",
-                  "אם מופיעה בקשה להתקין את האפליקציה של Claude ב־GitHub (<b>Install</b>): בחירה ב־<b>Only select repositories</b>, סימון ה־repo של הסדנה, ו־<b>Install</b>.",
+                  "בכניסה הראשונה, מיד אחרי ההתחברות, Claude מבקש לחבר את GitHub (או מציג כפתור התחברות עם GitHub). לחיצה עליו פותחת דף של GitHub: אישור (<b>Authorize</b>), וחזרה לבד ל־Claude.",
+                  "אם מופיעה בקשה להתקין את האפליקציה של Claude ב־GitHub (<b>Install</b>): בחירה ב־<b>Only select repositories</b>, סימון ה־repo של הסדנה, ו־<b>Install</b>. (ל־repo ציבורי, כמו של הסדנה, אפשר גם <b>Skip</b>.)",
                   "בחירת ה־repo בבורר שמתחת לתיבת הכתיבה, ובקשה ראשונה: <code>מה יש בפרויקט הזה?</code>"
                 ] },
                 { kind: "selfcheck", id: "chk-web-claude", label: "בדיקה עצמית", items: ["Claude באתר מחובר ל־repo שלך וענה על הבקשה הראשונה."] }
@@ -104,8 +104,8 @@ export default {
         },
         {
           kind: "more",
-          label: "ה־repo לא מופיע ברשימה? כך מוסיפים אותו",
-          html: "<p>זה קורה כשבדף של GitHub לא סומן ה־repo, או שנבחר repo אחר. מתקנים ב־GitHub עצמו:</p><ol><li>כניסה ל־<code>github.com/settings/installations</code>.</li><li>ליד האפליקציה (Claude או ChatGPT / Codex) - לחיצה על <b>Configure</b>.</li><li>תחת <b>Repository access</b>: סימון ה־repo של הסדנה, ו־<b>Save</b>.</li><li>חזרה לאתר של העוזר ורענון הדף. לפעמים לוקח כמה דקות עד שה־repo מופיע.</li></ol>"
+          label: "משהו לא מתחבר? שלושה מקרים נפוצים",
+          html: "<p><b>1. לא מופיעה בקשה לחבר את GitHub.</b> כנראה החשבון כבר מחובר - אפשר לדלג לבחירת ה־repo. אם במסך יש רק כפתור התחברות עם GitHub - לוחצים עליו.</p><p><b>2. מופיעה ההודעה ״GitHub access is required for Claude Code cloud sessions״.</b> זה קורה בחשבון Claude של ארגון (Team / Enterprise): מנהל החשבון בארגון צריך להפעיל את GitHub תחת <b>Organization settings ← Connectors</b>, ואז מרעננים את הדף. עד אז אפשר לעבוד עם חשבון Claude אישי.</p><p><b>3. ה־repo לא מופיע ברשימה.</b> מתקנים ב־GitHub עצמו:</p><ol><li>כניסה ל־<code>github.com/settings/installations</code>.</li><li>ליד האפליקציה (Claude או ChatGPT / Codex) - לחיצה על <b>Configure</b>.</li><li>תחת <b>Repository access</b>: סימון ה־repo של הסדנה, ו־<b>Save</b>.</li><li>חזרה לאתר של העוזר ורענון הדף. לפעמים לוקח כמה דקות עד שה־repo מופיע.</li></ol>"
         },
         {
           kind: "task",
