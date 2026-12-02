@@ -6,7 +6,7 @@
 // כל יחידה מוסיפה שכבה אחת על מה שכבר עובד, ואין צורך לבנות מחדש את מה שנבנה קודם.
 // עוגני צילום־מסך: docs/meeting-3-screenshots.md
 
-// שני מסלולים (מאז מפגש 2): Claude / ChatGPT עובדים מהאתר (claude.ai/code, chatgpt.com/codex) ובודקים באתר החי;
+// שני מסלולים (מאז מפגש 2): Claude / ChatGPT עובדים מהאתר (claude.ai/code, chatgpt.com ← ⋯ ← Codex) ובודקים באתר החי;
 // Copilot עובד ב־Codespace ובודק בתצוגה המקדימה. CHECK מופיע אחרי כל בקשה שמשנה את האפליקציה.
 const CHECK = { kind: "text", html: "<b>בודקים:</b> מהאתר (Claude / ChatGPT) - Pull Request ← <b>Merge</b>, ואחרי דקה־שתיים רענון קשיח של האתר החי (<code>Ctrl+Shift+R</code>). ב־Codespace (Copilot) - בתצוגה המקדימה." };
 
@@ -53,7 +53,7 @@ export default {
       lead: "",
       slides: [
         { title: "איפה אנחנו במסע?", body: "<ol><li><b>מפגש 1</b> - כלי קטן בקובץ HTML אחד</li><li><b>מפגש 2</b> - פרויקט ב־GitHub, עוזר AI ואתר חי</li><li><b>היום</b> - האפליקציה לומדת <b>לזכור</b>: מה נעשה בה, ושל מי</li></ol>" },
-        { title: "קודם כול: פותחים את העוזר", body: "<ul><li><b>Claude / ChatGPT</b> - נכנסים לאתר של העוזר (<code>claude.ai/code</code> או <code>chatgpt.com/codex</code>) ובוחרים את ה־repo. אין מה להדליק.</li><li><b>Copilot</b> - מדליקים את ה־Codespace. לוקח לו דקה־שתיים להתעורר, אז כבר עכשיו, ונמשיך לדבר בזמן שהוא נטען.</li></ul>" },
+        { title: "קודם כול: פותחים את העוזר", body: "<ul><li><b>Claude / ChatGPT</b> - נכנסים לאתר של העוזר (<code>claude.ai/code</code>, או <code>chatgpt.com</code> ← ⋯ ← Codex) ובוחרים את ה־repo. אין מה להדליק.</li><li><b>Copilot</b> - מדליקים את ה־Codespace. לוקח לו דקה־שתיים להתעורר, אז כבר עכשיו, ונמשיך לדבר בזמן שהוא נטען.</li></ul>" },
         { title: "איך בודקים היום?", body: "כל שלב היום נגמר בבדיקה:<ul><li><b>מהאתר</b> - Pull Request ← Merge, ואחרי דקה־שתיים רענון של <b>האתר החי</b></li><li><b>ב־Codespace</b> - בתצוגה המקדימה, ובסוף שומרים ומפרסמים</li></ul>" },
         { title: "מה נבנה היום", body: "שלוש שכבות, אחת אחרי השנייה:<ol><li><b>של מי החשבון?</b> - התחברות</li><li><b>איפה שומרים?</b> - בסיס נתונים</li><li><b>למי מותר לראות?</b> - הגנות</li></ol>כל שלב מוסיף שכבה אחת על מה שכבר עובד. בודקים, ורק אז ממשיכים." }
       ],
@@ -76,7 +76,7 @@ export default {
               label: "מנוי ChatGPT",
               blocks: [
                 { kind: "steps", items: [
-                  "כניסה ל־<code>chatgpt.com/codex</code> ובחירת ה־repo שלך.",
+                  "כניסה ל־<code>chatgpt.com</code>, שלוש הנקודות בסרגל הצד ← <b>Codex</b>, ובחירת הסביבה של ה־repo שלך מעל תיבת הכתיבה.",
                   "פתיחת האתר החי שלך בלשונית נפרדת (הקישור מ־GitHub Pages). מולו נבדוק היום כל שינוי."
                 ] }
               ]
