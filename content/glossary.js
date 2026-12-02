@@ -21,10 +21,10 @@ export const glossary = [
   { term: "Copilot", unit: "m2-u3b", def: "עוזר ה-AI של GitHub, עם שכבה חינמית לכל חשבון GitHub." },
   { term: "מצב Agent", unit: "m2-u3b", def: "מצב שבו Copilot פועל כסוכן - קורא, עורך ובודק קבצים בלולאה." },
   { term: "Push", unit: "m2-u4b", def: "שליחת ה-commit אל GitHub, כדי שהשינוי יופיע שם." },
-  { term: "Branch", unit: "m2-u4b", def: "מסלול עבודה נפרד - אפשר לנסות בו שינוי בלי לגעת בגרסה הראשית." },
-  { term: "main", unit: "m2-u4b", def: "הגרסה הראשית של הפרויקט." },
-  { term: "Pull Request (PR)", unit: "m2-u4b", def: "בקשה לחבר שינוי מ-branch אל main - שם רואים מה השתנה ובודקים." },
-  { term: "Merge", unit: "m2-u4b", def: "החיבור עצמו של השינוי אל main, אחרי שבדקנו." },
+  { term: "Branch", unit: "m2-u1b", def: "מסלול עבודה נפרד - אפשר לנסות בו שינוי בלי לגעת בגרסה הראשית." },
+  { term: "main", unit: "m2-u1b", def: "הגרסה הראשית של הפרויקט." },
+  { term: "Pull Request (PR)", unit: "m2-u1b", def: "בקשה לחבר שינוי מ-branch אל main - שם רואים מה השתנה ובודקים." },
+  { term: "Merge", unit: "m2-u1b", def: "החיבור עצמו של השינוי אל main, אחרי שבדקנו." },
   { term: "GitHub Pages", unit: "m2-u5", def: "שירות שהופך את קובצי הפרויקט לאתר עם כתובת שאפשר לפתוח ולשתף." },
 
   // --- מפגש 3 ---
