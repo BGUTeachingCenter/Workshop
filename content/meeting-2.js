@@ -1,6 +1,47 @@
 // מפגש 2 - מכלי בודד לאפליקציה מלאה, מפורסמת ומוטמעת
 // אותו מודל בלוקים כמו מפגש 1. ניסוח הכי פחות ממוגדר (יחיד לא־ממוגדר, שמות פעולה), כיתוב ממוקד־משימה.
 
+// תרשים ענפים (SVG) - הזמן זורם מימין לשמאל. currentColor: לבן בשקף, צבע המפגש בתוכן.
+// stage: "commits" (שורה של נקודות שמירה) · "branch" (ענף של העוזר) · "merge" (PR ומיזוג)
+function gitDiagram(stage) {
+  const dot = (x, y, label, kind = "main") => {
+    const c = kind === "main"
+      ? `<circle cx="${x}" cy="${y}" r="11" fill="currentColor"/>`
+      : kind === "merge"
+        ? `<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".55"/><circle cx="${x}" cy="${y}" r="11" fill="currentColor"/>`
+        : `<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="currentColor" stroke-width="3.5"/>`;
+    const t = label ? `<text x="${x}" y="${y + (kind === "branch" ? -24 : 36)}" text-anchor="middle" font-size="16">${label}</text>` : "";
+    return c + t;
+  };
+  const tag = (x, y, text, bold) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="16"${bold ? ' font-weight="800"' : ""}>${text}</text>`;
+  const M = 160, B = 80; // גובה הקו של main ושל הענף
+  let s = "";
+  if (stage === "commits") {
+    s += `<line x1="625" y1="${M}" x2="45" y2="${M}" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>`;
+    s += dot(560, M, "העלאת הכלי") + dot(420, M, "כפתור חדש") + dot(280, M, "תיקון צבע") + dot(140, M, "הוספת שאלה");
+    s += tag(560, 118, "main - הגרסה הראשית", true);
+  } else {
+    const merge = stage === "merge";
+    s += `<line x1="625" y1="${M}" x2="440" y2="${M}" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>`;
+    s += `<line x1="440" y1="${M}" x2="45" y2="${M}" stroke="currentColor" stroke-width="5" stroke-linecap="round"${merge ? "" : ' stroke-dasharray="2 12" opacity=".6"'}/>`;
+    s += `<path d="M440 ${M} C 395 ${M} 405 ${B} 360 ${B} L ${merge ? 190 : 205} ${B}${merge ? ` C 140 ${B} 150 ${M} 105 ${M}` : ""}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>`;
+    s += dot(570, M, "העלאת הכלי") + dot(440, M, "גרסה שעובדת");
+    s += dot(320, B, "בקשה ל־AI", "branch") + dot(220, B, "תיקון", "branch");
+    s += tag(560, 118, "main - הגרסה הראשית", true);
+    s += tag(270, 26, "ענף של העוזר (branch)", true);
+    if (merge) {
+      s += dot(105, M, "", "merge");
+      s += tag(105, 196, "Merge", true) + tag(105, 214, "main מתעדכן");
+      s += tag(66, 112, "Pull Request", true) + tag(66, 130, "בדיקה ואישור");
+    } else {
+      s += tag(220, 196, "main לא משתנה בינתיים");
+    }
+  }
+  s += `<text x="330" y="236" text-anchor="middle" font-size="13" opacity=".7">← הזמן מתקדם</text>`;
+  return `<svg class="git-diagram" fill="currentColor" viewBox="0 0 660 242" role="img" aria-label="תרשים: commit, branch ו־merge">${s}</svg>`;
+}
+const GIT_COMMITS = gitDiagram("commits"), GIT_BRANCH = gitDiagram("branch"), GIT_MERGE = gitDiagram("merge");
+
 export default {
   id: "m2",
   order: 2,
@@ -44,11 +85,12 @@ export default {
       lead: "",
       slides: [
         { title: "מה זה ניהול גרסאות?", body: "כלי שזוכר כל שלב בעבודה שלנו.<br>במקום לשמור קבצים בשמות כמו ‘גרסה_סופית_2’, ניהול גרסאות שומר כל שינוי כ<b>נקודה מתועדת</b> שאפשר לחזור אליה בכל רגע." },
-        { title: "מה זה Commit?", body: "<b>Commit</b> הוא נקודת שמירה מתועדת.<br>אחרי שעושים שינוי - עושים commit, ונשמר תיאור קצר של מה שהשתנה.<br><br>כשהעלינו קודם את הקובץ ל־GitHub - זה כבר היה ה־commit הראשון שלנו." },
+        { title: "מה זה Commit?", body: "<b>Commit</b> הוא נקודת שמירה מתועדת: תמונת מצב של כל הקבצים, עם תיאור קצר של מה שהשתנה. כל עיגול בתרשים הוא commit.<br>כשהעלינו את הקובץ ל־GitHub - זה כבר היה ה־commit הראשון." + GIT_COMMITS },
         { title: "רשת ביטחון: תמיד אפשר לחזור", body: "לא אוהבים את מה שהשתנה מאז ה־commit האחרון?<br>אפשר פשוט <b>לזרוק את השינויים</b> ולחזור לנקודה האחרונה ששמרנו.<br><br>כל commit הוא מקום בטוח לחזור אליו - אז אפשר להתנסות בלי פחד. (בהמשך נעשה את זה בבקשה אחת מעוזר ה־AI, או בפקודה אחת.)" }
       ],
       blocks: [
-        { kind: "text", html: "<b>Commit</b> = נקודת שמירה מתועדת. אחרי כל שינוי משמעותי - עושים commit. ואם משהו השתבש מאז ה־commit האחרון, אפשר לזרוק את השינויים ולחזור אליו - שום דבר ששמרת לא הולך לאיבוד." }
+        { kind: "text", html: "<b>Commit</b> = נקודת שמירה מתועדת. אחרי כל שינוי משמעותי - עושים commit. ואם משהו השתבש מאז ה־commit האחרון, אפשר לזרוק את השינויים ולחזור אליו - שום דבר ששמרת לא הולך לאיבוד." },
+        { kind: "text", html: GIT_COMMITS + "<p class='diagram-caption'>כל עיגול הוא commit: תמונת מצב של הפרויקט ותיאור קצר. ב־GitHub, תחת <b>Commits</b>, רואים את כולם ואפשר לחזור לכל אחד.</p>" }
       ]
     },
     {
@@ -247,6 +289,11 @@ export default {
           ]
         },
         {
+          kind: "more",
+          label: "מה בעצם קרה כאן? Branch, Pull Request ו־Merge בתרשים",
+          html: GIT_MERGE + "<p>העוזר שמר את השינוי ב<b>ענף</b> משלו, בלי לגעת ב־main. ה־<b>Pull Request</b> הוא הבקשה לחבר את הענף ל־main, וה־<b>Merge</b> הוא החיבור - ורק אז האתר החי מתעדכן. בפירוט - ביחידה ״שומרים גרסאות״.</p>"
+        },
+        {
           kind: "task",
           label: "הרחבה בשתי יכולות",
           html: "יכולת 1 · <b>פעולה</b> בתוך הכלי · יכולת 2 · <b>משוב</b> או תוצאה בעקבותיה."
@@ -267,12 +314,22 @@ export default {
       lead: "",
       slides: [
         { title: "מה זה ניהול גרסאות?", body: "כל פעם ששמרת קובץ בשם ‘גרסה_סופית_2’ - עשית ניהול גרסאות ביד.<br>ניהול גרסאות אמיתי עושה את זה חכם: <b>זוכר כל שלב</b> עם תיאור קצר, מאפשר <b>לחזור אחורה</b> בכל רגע, ולעבוד <b>בבטחה</b> בלי לדרוס עבודה קודמת - גם כמה אנשים יחד." },
-        { title: "מילון קטן: Commit ו־Push", body: "<b>Commit</b> הוא נקודת שמירה מתועדת בתוך הפרויקט.<br><b>Push</b> שולח אותה אל GitHub.<br><br>מהאתר, העוזר עושה commit ו־push לבד. ב־Codespace עושים אותם בעצמנו (או מבקשים מ־Copilot)." },
-        { title: "מילון קטן: Branch", body: "<b>Branch</b> הוא מסלול עבודה נפרד. אפשר לנסות בו שינוי בלי לגעת מיד בגרסה הראשית, שנקראת בדרך כלל <b>main</b>.<br><br>כך יש מקום בטוח לבדוק לפני שמחברים את השינוי לפרויקט." },
-        { title: "מילון קטן: Pull Request ו־Merge", body: "<b>Pull Request</b> (PR) הוא בקשה לחבר שינוי מה־branch אל main - שם רואים מה השתנה ובודקים.<br><b>Merge</b> הוא החיבור עצמו, אחרי שבדקנו.<br><br>הרצף: branch&rlm; ← שינוי ← PR&rlm; ← merge." },
+        { title: "Commit ו־Push", body: "<b>Commit</b> - נקודת שמירה: תמונת מצב של הקבצים ותיאור קצר. <b>Push</b> - שליחה שלה ל־GitHub.<br>מהאתר, העוזר עושה את שניהם לבד. ב־Codespace - בעצמנו, או בבקשה מ־Copilot." + GIT_COMMITS },
+        { title: "Branch - מסלול עבודה נפרד", body: "העוזר לא כותב ישר על <b>main</b>, הגרסה הראשית שממנה נבנה האתר החי.<br>הוא פותח <b>ענף</b> משלו (בשם כמו <code>claude/…</code> או <code>codex/…</code>) ושומר בו את השינויים." + GIT_BRANCH },
+        { title: "Pull Request ו־Merge", body: "<b>Pull Request</b> - בקשה לחבר את הענף ל־main. בדף שלו רואים בדיוק אילו שורות השתנו.<br><b>Merge</b> - החיבור עצמו. רק עכשיו main משתנה, והאתר החי מתעדכן." + GIT_MERGE },
+        { title: "השינוי לא מופיע באתר?", body: "כנראה שהוא עדיין <b>בענף</b>. האתר החי מציג רק את מה שב־main.<ol><li>ב־GitHub, בלשונית <b>Pull requests</b>: יש PR פתוח? פותחים אותו ← <b>Merge</b>.</li><li>אין PR? מבקשים מהעוזר לפתוח אחד.</li><li>אחרי ה־Merge: דקה־שתיים, ואז רענון (<b>Ctrl+Shift+R</b>).</li></ol>" },
         { title: "תלוי בכלי", body: "<ul><li><b>Claude / Codex מהאתר</b> - שומרים לבד, כל שינוי בענף נפרד. מה שנשאר לנו: Pull Request ← Merge (כבר עשינו את זה ביחידה הקודמת)</li><li><b>Copilot</b> - אפשר לבקש ממנו לשמור, או לשמור דרך כפתורי ה־Source Control בעורך</li></ul>יש לבחור למטה את הטאב של הכלי שלך." }
       ],
       blocks: [
+        {
+          kind: "text",
+          html: "<b>מה קורה מאחורי הקלעים?</b>" + GIT_MERGE + "<ul class='diagram-legend'><li><b>Commit</b> (עיגול) - נקודת שמירה: תמונת מצב של הקבצים ותיאור קצר.</li><li><b>Branch</b> (ענף) - העוזר שומר את השינויים במסלול נפרד משלו. main, והאתר החי, לא משתנים בינתיים.</li><li><b>Pull Request</b> - בקשה לחבר את הענף ל־main. בדף שלו רואים בדיוק מה השתנה.</li><li><b>Merge</b> - החיבור עצמו. רק עכשיו main משתנה, והאתר החי מתעדכן.</li></ul>"
+        },
+        {
+          kind: "more",
+          label: "השינוי לא מופיע באתר החי?",
+          html: "<p>כנראה שהוא עדיין <b>בענף</b>. האתר החי מציג רק את מה שב־main.</p><ol><li>ב־GitHub, בלשונית <b>Pull requests</b>: יש PR פתוח? פותחים אותו ← <b>Merge</b>.</li><li>אין PR? מבקשים מהעוזר לפתוח אחד.</li><li>אחרי ה־Merge: דקה־שתיים, ואז רענון (<b>Ctrl+Shift+R</b>).</li></ol>"
+        },
         { kind: "text", html: "יש לך גרסה שעובדת. מהאתר היא כבר שמורה; ב־Codespace נשמור אותה עכשיו. יש לבחור את הטאב המתאים." },
         {
           kind: "tabs",

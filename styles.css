@@ -405,3 +405,9 @@ button.unit-row-inner:hover { border-color: var(--accent); border-inline-start-c
 .staff-add { margin-top: 16px; }
 .staff-add input { font: inherit; font-size: .9rem; padding: 8px 14px; border: 1px solid var(--border-strong); border-radius: 999px; min-width: 0; flex: 1 1 220px; direction: ltr; text-align: right; }
 .user-list .text-btn { font-size: .85rem; }
+
+/* ---------- תרשים ענפים (git) ---------- */
+.git-diagram { display: block; width: 100%; max-width: 600px; height: auto; margin: 14px auto 6px; color: var(--accent-ink); }
+.slide-body .git-diagram { color: #fff; max-width: 520px; margin: 12px auto 0; }
+.diagram-caption { text-align: center; font-size: .92em; color: var(--muted, var(--body)); margin-top: 2px; }
+.diagram-legend { margin: .4em 0 0; padding-inline-start: 1.3em; display: flex; flex-direction: column; gap: .35em; }
