@@ -45,8 +45,9 @@ export async function unitView(unitId) {
   const next = navUnits[idx + 1];
   const openUnits = navUnits;
 
-  // המנחה (אדמין) רואה את השקף עם הכותרת שבתוכו; המשתתפ/ת רואה את כותרת היחידה.
-  const showSlides = user.role === "admin" && unit.slides && unit.slides.length;
+  // השקפים מוצגים לכולם (מנחה ומשתתפים), כדי שיהיה קל לחזור למצגת אחרי המפגש.
+  // ביחידה עם שקפים הכותרת היא השקף עצמו; בלי שקפים - כותרת היחידה.
+  const showSlides = unit.slides && unit.slides.length;
 
   const card = document.createElement("article");
   card.className = "unit-card";

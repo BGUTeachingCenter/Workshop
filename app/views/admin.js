@@ -51,7 +51,7 @@ export async function adminView() {
       staffSec.innerHTML += `<p class="track-warn">כדי לנהל את צוות ההנחיה צריך לפרסם את כללי האבטחה המעודכנים (firestore.rules) בקונסולת Firebase.</p>`;
       return;
     }
-    staffSec.innerHTML += `<p class="muted track-legend">הרשאת מנחה: שקפים, לוח הניהול וכל היחידות. הכניסה כמנחה היא רק בכפתור "כניסת מנחה עם Google".</p>`;
+    staffSec.innerHTML += `<p class="muted track-legend">הרשאת מנחה: לוח הניהול, פתיחת יחידות וכל היחידות גם כשהן סגורות. הכניסה כמנחה היא רק בכפתור "כניסת מנחה עם Google".</p>`;
     const ul = document.createElement("ul");
     ul.className = "user-list";
     admins.forEach((a) => {
