@@ -98,4 +98,4 @@ python3 -m http.server 8000      # הפורט בדפדפן = הפורט כאן!
 
 ## מפגש 3 החדש (טיוטה)
 
-`content/meeting-live.js` (id `mlive`, יחידות `lv-u1`…`lv-u7`): המחשה אינטראקטיבית, תוכן מגיליון (CSV), זיכרון בדפדפן (localStorage), כשמשהו נשבר, ובונוס הטמעה במודל (iframe). מפגש בסיס הנתונים (`meeting-3.js`, יחידות `m3-*`) הפך למפגש 4 - רק ה-order וה-subtitle השתנו, המזהים נשארו.
+`content/meeting-live.js` (id `mlive`), "קבצים שעובדים בשבילנו": לוח ניתוח בוחן מ-CSV (`lv-data`, קובץ דוגמה מומצא `examples/quiz-sample.csv`), קובץ הוראות CLAUDE.md / AGENTS.md (`lv-rules`), Skill (`lv-skill`; תיקיות: Claude `.claude/skills`, Codex `.agents/skills`, Copilot `.github/skills`), כשמשהו נשבר (`lv-u5`), זיכרון בדפדפן (`lv-u4`), סיכום, ובונוסים: manifest.json, Template repository, הטמעה במודל. מפגש בסיס הנתונים (`meeting-3.js`, יחידות `m3-*`) הפך למפגש 4 - רק ה-order וה-subtitle השתנו, המזהים נשארו.
