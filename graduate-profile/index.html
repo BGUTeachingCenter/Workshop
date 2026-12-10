@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>דמות הבוגר</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;700&display=swap">
+<link rel="stylesheet" href="../problem-solving/styles.css">
+<style>
+  .idea-form textarea { font: inherit; font-size: .95rem; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 8px; padding: 7px 10px; min-width: 0; resize: vertical; min-height: 4.2em; }
+  .idea-form textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .idea-form .hint { font-weight: 400; font-size: .78rem; }
+  .gp-hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .gp-profile { margin: 0; font-size: 1.05rem; line-height: 1.75; background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; }
+  .gp-skills { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .gp-skill { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--bg); }
+  .gp-skill h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+  .gp-type { font-family: var(--text); font-size: .75rem; font-weight: 500; padding: 1px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .gp-type.t-att { background: var(--hi-soft); color: var(--hi); }
+  .gp-skill p { margin: 4px 0 0; }
+  .gp-skill ul { margin: 6px 0 0; padding-inline-start: 1.2em; }
+  .gp-where { font-size: .88rem; color: var(--muted); }
+  .gp-sub { font-size: .82rem; font-weight: 500; color: var(--muted); margin-top: 6px; }
+  .gp-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gp-actions button { font: inherit; font-size: .9rem; cursor: pointer; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); }
+  .gp-actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media print { .topbar, .idea-form, .gp-actions, .note { display: none !important; } .idea-card { border: 0; padding: 0; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in"><span class="brand">דמות הבוגר</span></div>
+</header>
+
+<main class="page">
+  <section class="view">
+    <header>
+      <h1>מה הבוגרים שלכם יודעים לעשות?</h1>
+      <p class="lede">עונים על כמה שאלות על התוכנית ועל הבוגרים שלה, ומקבלים טיוטה של דמות הבוגר, מפורקת למיומנויות עם מדדים שאפשר לראות בפועל. זו נקודת פתיחה לדיון בצוות המחלקה, לא מסמך סופי.</p>
+    </header>
+
+    <form class="idea-form" id="gp-form" novalidate>
+      <label for="g-program" class="wide">תוכנית או מחלקה<input id="g-program" type="text" maxlength="150" required placeholder="למשל: המחלקה להנדסה כימית, תואר ראשון"></label>
+      <label for="g-field">תחום<select id="g-field">
+        <option>הנדסה</option><option>מדעים מדויקים</option><option>מדעי החיים</option><option>מדעי הבריאות</option><option>מדעי החברה</option>
+        <option>מדעי הרוח</option><option>ניהול</option><option>חינוך</option><option>עיצוב ואמנויות</option><option>אחר</option></select></label>
+      <label for="g-degree">תואר<select id="g-degree"><option>תואר ראשון</option><option>תואר שני</option><option>תואר שלישי</option><option>תעודה</option></select></label>
+      <label for="g-where" class="wide">איפה הבוגרים שלכם עובדים או ממשיכים, כמה שנים אחרי התואר?<textarea id="g-where" maxlength="1500" rows="3"></textarea></label>
+      <label for="g-dayone" class="wide">מה בוגר/ת התוכנית צריך/ה לדעת לעשות כבר ביום הראשון בעבודה?<textarea id="g-dayone" maxlength="1500" rows="3"></textarea></label>
+      <label for="g-values" class="wide">אילו ערכים ועמדות חשוב לכם שיאפיינו את הבוגרים?<textarea id="g-values" maxlength="1500" rows="3"></textarea></label>
+      <label for="g-unique" class="wide">מה מייחד את הבוגרים שלכם לעומת בוגרי תוכניות דומות?<textarea id="g-unique" maxlength="1500" rows="3"></textarea></label>
+      <label for="g-gaps" class="wide">מה חסר היום לבוגרים? <span class="hint">(לפי משוב ממעסיקים, מהשטח או מכם. רשות)</span><textarea id="g-gaps" maxlength="1500" rows="3"></textarea></label>
+      <div class="gp-hp" aria-hidden="true"><label>אל תמלאו<input id="g-website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <div class="wide idea-actions"><button type="submit" class="btn-primary" id="g-go">ניסוח דמות הבוגר</button><span class="idea-status" id="g-status" role="status" aria-live="polite"></span></div>
+    </form>
+
+    <article class="idea-card" id="gp-card" hidden></article>
+  </section>
+
+  <p class="note">הטיוטה נוצרת ב-AI (Gemini), ולכן כדאי לעבור עליה ולתקן לפני שמשתמשים בה. אין להכניס פרטים אישיים של סטודנטים או של אנשי סגל.</p>
+</main>
+
+<script>
+/* אותו Apps Script של המיני-אתר "פתרון בעיות" (problem-solving/app.js → IDEA_API), פעולה "profile". */
+var GP_API = "https://script.google.com/macros/s/AKfycbzyTQLii3f9Y7Q_fkXkSW4Hn4qkqHEFLbnrQG2i4ha1ZEhNTsEKKOkapDxFgmhUWREz0g/exec";
+var GP_FIELDS = ["program", "field", "degree", "where", "dayone", "values", "unique", "gaps"];
+
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+var form = document.getElementById("gp-form"), go = document.getElementById("g-go"),
+    statusEl = document.getElementById("g-status"), card = document.getElementById("gp-card");
+var last = null, lastResult = null;
+
+function readForm() {
+  var x = {}; GP_FIELDS.forEach(function (k) { x[k] = document.getElementById("g-" + k).value.trim(); });
+  x.website = document.getElementById("g-website").value;
+  return x;
+}
+
+function asText(x, r) {
+  var lines = ["דמות הבוגר — " + x.program + " (" + x.degree + ")", "", r.profile || "", "", "מיומנויות:"];
+  (r.skills || []).forEach(function (k, i) {
+    lines.push((i + 1) + ". " + (k.name || "") + " [" + (k.type || "") + "] — " + (k.description || ""));
+    (k.indicators || []).forEach(function (t) { lines.push("   • " + t); });
+    if (k.where) lines.push("   איפה מפתחים: " + k.where);
+  });
+  if ((r.questions || []).length) { lines.push("", "שאלות לדיון בצוות:"); r.questions.forEach(function (q) { lines.push("• " + q); }); }
+  return lines.join("\n");
+}
+
+function show(x, r) {
+  lastResult = r;
+  card.textContent = "";
+  card.appendChild(el("span", "draft", "טיוטה של AI. כדאי לעבור עליה ולתקן"));
+  card.appendChild(el("h2", null, "דמות הבוגר — " + x.program));
+  card.appendChild(el("p", "gp-profile", r.profile || ""));
+
+  if ((r.skills || []).length) {
+    card.appendChild(el("h2", null, "פירוק למיומנויות"));
+    var ul = el("ul", "gp-skills");
+    r.skills.forEach(function (k) {
+      var li = el("li", "gp-skill"), h = el("h3");
+      h.appendChild(el("span", null, k.name || ""));
+      if (k.type) h.appendChild(el("span", "gp-type" + (/עמד|ערכ/.test(k.type) ? " t-att" : ""), k.type));
+      li.appendChild(h);
+      if (k.description) li.appendChild(el("p", null, k.description));
+      if ((k.indicators || []).length) {
+        li.appendChild(el("div", "gp-sub", "מה רואים כשסטודנט/ית שולט/ת בזה"));
+        var il = el("ul"); k.indicators.forEach(function (t) { il.appendChild(el("li", null, t)); }); li.appendChild(il);
+      }
+      if (k.where) li.appendChild(el("p", "gp-where", "איפה מפתחים: " + k.where));
+      ul.appendChild(li);
+    });
+    card.appendChild(ul);
+  }
+  if ((r.questions || []).length) {
+    card.appendChild(el("h2", null, "שאלות לדיון בצוות המחלקה"));
+    var ql = el("ul"); r.questions.forEach(function (q) { ql.appendChild(el("li", null, q)); }); card.appendChild(ql);
+  }
+
+  var bar = el("div", "gp-actions");
+  var copy = el("button", null, "העתקה"); copy.type = "button";
+  copy.addEventListener("click", function () {
+    var t = asText(x, r);
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(
+      function () { copy.textContent = "הועתק ✓"; setTimeout(function () { copy.textContent = "העתקה"; }, 2000); },
+      function () { window.prompt("העתיקו מכאן:", t); });
+  });
+  var print = el("button", null, "הדפסה / PDF"); print.type = "button"; print.addEventListener("click", function () { window.print(); });
+  var again = el("button", null, "ניסוח אחר"); again.type = "button"; again.addEventListener("click", function () { request(last); });
+  bar.appendChild(copy); bar.appendChild(print); bar.appendChild(again);
+  card.appendChild(bar);
+  card.hidden = false;
+}
+
+function request(x) {
+  last = x;
+  go.disabled = true; statusEl.textContent = "מנסח…";
+  var t0 = Date.now(), tick = setInterval(function () {
+    var sec = Math.round((Date.now() - t0) / 1000);
+    statusEl.textContent = "מנסח… (" + sec + " שניות" + (sec > 20 ? ", לפעמים זה לוקח עד דקה" : "") + ")";
+  }, 1000);
+  var ctrl = window.AbortController ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 120000);
+  var body = { action: "profile" }; for (var k in x) body[k] = x[k];
+  fetch(GP_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined })
+    .then(function (r) { return r.text(); }).then(function (t) {
+      var d; try { d = JSON.parse(t); } catch (e) {
+        d = { error: "השירות החזיר תשובה לא צפויה: " + t.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 160) };
+      }
+      clearInterval(tick);
+      if (d.error && /שם הדוגמה/.test(d.error)) d.error = "השירות עוד לא עודכן לגרסה עם \"דמות הבוגר\".";
+      if (d.error) { statusEl.textContent = d.error; return; }
+      if (d.ok && !d.result) { statusEl.textContent = "השירות עוד לא עודכן לגרסה עם \"דמות הבוגר\"."; return; }
+      statusEl.textContent = ""; show(x, d.result || {});
+      card.scrollIntoView({ block: "start", behavior: "smooth" });
+    }).catch(function (err) {
+      statusEl.textContent = err && err.name === "AbortError" ? "לקח יותר מדי זמן. נסו שוב בעוד רגע." : "לא הצלחנו להתחבר לשירות. נסו שוב בעוד רגע.";
+    }).then(function () { clearInterval(tick); clearTimeout(timer); go.disabled = false; });
+}
+
+form.addEventListener("submit", function (e) {
+  e.preventDefault();
+  var x = readForm();
+  if (!x.program) { statusEl.textContent = "צריך למלא את שם התוכנית או המחלקה."; document.getElementById("g-program").focus(); return; }
+  if (!x.where && !x.dayone) { statusEl.textContent = "צריך לענות לפחות על אחת משתי השאלות הראשונות על הבוגרים."; document.getElementById("g-where").focus(); return; }
+  request(x);
+});
+</script>
+</body>
+</html>

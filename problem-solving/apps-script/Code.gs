@@ -1,5 +1,5 @@
 /**
- * "רעיון לשיעור" — מתווך קטן בין האתר ל-Gemini API.
+ * "רעיון לשיעור" + "דמות הבוגר" — מתווך קטן בין האתר ל-Gemini API.
  * המפתח נשמר כאן (Script Properties) ולא באתר, כך שלא נחשף לגולשים.
  *
  * הגדרה חד-פעמית (ראו SETUP.md):
@@ -39,12 +39,6 @@ function doGet(e) {
 }
 
 function askGemini_(x) {
-  var props = PropertiesService.getScriptProperties();
-  var key = props.getProperty("GEMINI_API_KEY") || props.getProperty("Gemini API key");
-  if (key) key = key.trim();
-  if (!key) throw new Error("החלונית עוד לא הוגדרה (חסר מפתח).");
-  var models = [props.getProperty("GEMINI_MODEL") || "gemini-3.8-flash",
-                props.getProperty("GEMINI_FALLBACK_MODEL") || "gemini-3.5-flash-lite"];
 
   var prompt =
     "את/ה יועץ/ת פדגוגי/ת למרצים באקדמיה. הצע/י רעיון אחד, קונקרטי ומעשי, לפיתוח מיומנות פתרון בעיות אצל סטודנטים.\n" +
@@ -61,9 +55,22 @@ function askGemini_(x) {
     "title (כותרת קצרה), lecturer (מה המרצה עושה, 2–3 משפטים), students (מה הסטודנטים עושים, 2–3 משפטים), " +
     "feedback (היגד משוב אחד לסטודנטים על המיומנות ולא על התוצר), time (משך משוער).";
 
+  var idea = callGemini_(prompt, 0.9, 1200);
+  if (!idea.title && idea._raw) idea = { title: "רעיון", lecturer: idea._raw, model: idea.model };
+  return idea;
+}
+
+/* קריאה כללית ל-Gemini: מחזירה את ה-JSON שהמודל החזיר (+ model). משמשת את "רעיון לשיעור" ואת "דמות הבוגר". */
+function callGemini_(prompt, temperature, maxTokens) {
+  var props = PropertiesService.getScriptProperties();
+  var key = props.getProperty("GEMINI_API_KEY") || props.getProperty("Gemini API key");
+  if (key) key = key.trim();
+  if (!key) throw new Error("החלונית עוד לא הוגדרה (חסר מפתח).");
+  var models = [props.getProperty("GEMINI_MODEL") || "gemini-3.8-flash",
+                props.getProperty("GEMINI_FALLBACK_MODEL") || "gemini-3.5-flash-lite"];
   var payload = JSON.stringify({
     contents: [{ role: "user", parts: [{ text: prompt }] }],
-    generationConfig: { temperature: 0.9, maxOutputTokens: 1200, responseMimeType: "application/json" }
+    generationConfig: { temperature: temperature, maxOutputTokens: maxTokens, responseMimeType: "application/json" }
   });
   /* קודם Gemini API (מפתחות של AI Studio — AIza או AQ.), ואם נדחה — Vertex AI (express mode). */
   var endpoints = [
@@ -94,10 +101,10 @@ function askGemini_(x) {
       var parts = (((data.candidates || [])[0] || {}).content || {}).parts;
       var text = parts && parts[0] && parts[0].text;
       if (!text) continue;
-      var idea;
-      try { idea = JSON.parse(text); } catch (x2) { idea = { title: "רעיון", lecturer: text }; }
-      idea.model = models[i];
-      return idea;
+      var out;
+      try { out = JSON.parse(text); } catch (x2) { out = { _raw: text }; }
+      out.model = models[i];
+      return out;
     }
   }
   Logger.log(errs.join(" | "));
@@ -174,6 +181,7 @@ function doPost(e) {
   try {
     var d = JSON.parse((e && e.postData && e.postData.contents) || "{}");
     if (d.website) return json_({ ok: true });                 /* מלכודת לבוטים: שדה נסתר שבני אדם לא ממלאים */
+    if (d.action === "profile") return json_(graduateProfile_(d));
     if (!clip_(d.title, 200) || !clip_(d.by, 200)) return json_({ error: "חסרים שם הדוגמה או שם הממלא/ת." });
     checkSubmitLimit_();
     var row = [new Date(), false].concat(EX_KEYS.map(function (k) { return clip_(d[k], 3000); }));
@@ -204,6 +212,67 @@ function checkSubmitLimit_() {
   var n = parseInt(props.getProperty("SUBMIT_" + today) || "0", 10);
   if (n >= 50) throw new Error("התקבלו היום הרבה דוגמאות. נסו שוב מחר.");
   props.setProperty("SUBMIT_" + today, String(n + 1));
+}
+
+/* ===== דמות הבוגר: מחלקה עונה על כמה שאלות → Gemini מנסח דמות בוגר ומפרק למיומנויות ===== */
+var GP_TAB = "דמות הבוגר";
+var GP_Q = [
+  ["program",  "תוכנית / מחלקה", 150],
+  ["field",    "תחום", 80],
+  ["degree",   "תואר", 40],
+  ["where",    "איפה הבוגרים עובדים או ממשיכים", 1500],
+  ["dayone",   "מה בוגר/ת צריך/ה לדעת לעשות כבר ביום הראשון", 1500],
+  ["values",   "ערכים ועמדות שחשוב שיאפיינו את הבוגרים", 1500],
+  ["unique",   "מה מייחד את הבוגרים לעומת תוכניות דומות", 1500],
+  ["gaps",     "מה חסר היום לבוגרים (משוב ממעסיקים / מהשטח)", 1500]
+];
+
+function graduateProfile_(d) {
+  try {
+    var x = {}; GP_Q.forEach(function (q) { x[q[0]] = clip_(d[q[0]], q[2]); });
+    if (!x.program) return { error: "חסר שם התוכנית או המחלקה." };
+    if (!x.where && !x.dayone) return { error: "צריך לענות לפחות על שאלה אחת על הבוגרים." };
+    checkLimits_();
+    var answers = GP_Q.filter(function (q) { return x[q[0]]; })
+      .map(function (q) { return "- " + q[1] + ": " + x[q[0]]; }).join("\n");
+    var prompt =
+      "את/ה יועץ/ת פדגוגי/ת בכיר/ה באוניברסיטה, מומחה/ית לפיתוח תוכניות לימודים ולניסוח \"דמות הבוגר\" (Graduate Profile).\n" +
+      "צוות של מחלקה ענה על השאלות הבאות:\n" + answers + "\n\n" +
+      "המשימה: (1) נסח/י דמות בוגר/ת לתוכנית — פסקה אחת של 4–6 משפטים, בגוף שלישי (\"בוגר/ת התוכנית...\"), שמבוססת על התשובות ולא כללית. " +
+      "(2) פרק/י את דמות הבוגר ל-6 עד 9 מיומנויות. לכל מיומנות: " +
+      "name (שם קצר), type (אחד מ: \"ידע\", \"מיומנות\", \"עמדה וערכים\"), description (משפט אחד: מה זה אומר בתוכנית הזו), " +
+      "indicators (מערך של 2–3 התנהגויות נצפות ומדידות — מה רואים כשסטודנט/ית שולט/ת בזה), " +
+      "where (באיזה שלב בתואר ובאיזה סוג קורס או פעילות כדאי לפתח אותה, משפט קצר). " +
+      "(3) questions — מערך של 2–3 שאלות לדיון בצוות המחלקה, על מה שעדיין לא ברור או שכדאי להכריע בו.\n" +
+      "כתוב/י בעברית, בשפה פשוטה וברורה, בלי ז'רגון. אל תמציא/י עובדות על התוכנית שלא נאמרו.\n" +
+      "החזר/י JSON בלבד, בדיוק עם השדות: profile (מחרוזת), skills (מערך), questions (מערך מחרוזות).";
+    var out = callGemini_(prompt, 0.6, 4096);
+    if (!out.profile && out._raw) out = { profile: out._raw, skills: [], questions: [], model: out.model };
+    logProfile_(x, out);
+    return { result: out };
+  } catch (err) {
+    return { error: String(err.message || err) };
+  }
+}
+
+function logProfile_(x, out) {
+  var id = PropertiesService.getScriptProperties().getProperty("SHEET_ID");
+  if (!id) return;
+  try {
+    var ss = SpreadsheetApp.openById(id.trim());
+    var sh = ss.getSheetByName(GP_TAB);
+    if (!sh) {
+      sh = ss.insertSheet(GP_TAB);
+      sh.appendRow(["תאריך ושעה"].concat(GP_Q.map(function (q) { return q[1]; }), ["דמות הבוגר", "מיומנויות", "שאלות לדיון", "מודל"]));
+      sh.setFrozenRows(1);
+    }
+    var skills = (out.skills || []).map(function (k) {
+      return "• " + (k.name || "") + " (" + (k.type || "") + "): " + (k.description || "") +
+             ((k.indicators || []).length ? " | מדדים: " + k.indicators.join("; ") : "") + (k.where ? " | איפה: " + k.where : "");
+    }).join("\n");
+    sh.appendRow([new Date()].concat(GP_Q.map(function (q) { return x[q[0]]; }),
+                 [out.profile || "", skills, (out.questions || []).join("\n"), out.model || ""]));
+  } catch (err) { Logger.log("logProfile_: " + err); }
 }
 
 function clip_(s, n) { return String(s || "").trim().slice(0, n); }
