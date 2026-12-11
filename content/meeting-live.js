@@ -107,6 +107,7 @@ export default {
           kind: "text",
           html: "<b>עם בוחן אמיתי:</b> בבוחן במודל - <b>תוצאות</b> (Results) ← <b>תגובות</b> (Responses) ← הורדה בפורמט CSV. את הקובץ <b>בוחרים בלוח הניתוח באתר</b> - לא מעלים אותו ל־GitHub ולא מדביקים אותו לעוזר."
         },
+        { kind: "link", href: "quiz-analysis/", label: "📊 לוח ניתוח שאלות לבוחן" },
         {
           kind: "reflection",
           id: "lv-insight",
