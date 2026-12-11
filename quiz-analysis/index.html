@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<!-- הקובץ מעובד בדפדפן בלבד: המדיניות הזו חוסמת כל שליחה של נתונים מהעמוד (fetch, טפסים, תמונות חיצוניות). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com">
+<meta name="referrer" content="no-referrer">
+<title>לוח ניתוח שאלות לבוחן | מהצורך לכלי</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+<header class="appbar qa-bar">
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span><span>מהצורך לכלי</span></a>
+  <span class="qa-bar-title">לוח ניתוח שאלות לבוחן</span>
+</header>
+
+<main class="qa" id="main">
+  <div class="qa-head">
+    <span class="eyebrow">כלי למרצה</span>
+    <h1>לוח ניתוח שאלות לבוחן</h1>
+    <p class="qa-lede">בוחרים קובץ CSV של תגובות לבוחן, שיוצא ממודל, ומקבלים ניתוח של כל שאלה: אחוז הצלחה, פיזור התשובות, המסיח הכי נפוץ, וסימון של שאלות שלא מבחינות.</p>
+  </div>
+
+  <section class="qa-pick" id="drop">
+    <input type="file" id="file" accept=".csv,text/csv" hidden>
+    <button type="button" class="primary" id="pick">בחירת קובץ CSV</button>
+    <span class="qa-pick-or">או גרירה של הקובץ לכאן</span>
+    <button type="button" class="qa-clear" id="clear" hidden>ניקוי</button>
+    <p class="qa-privacy">🔒 הקובץ נקרא ומנותח בדפדפן שלך בלבד. הוא לא נשלח לשום מקום ולא נשמר, וכשסוגרים או מרעננים את העמוד הוא נעלם. שמות הסטודנטים לא מוצגים.</p>
+    <p class="qa-help">ממודל: בבוחן ← <b>תוצאות</b> ← <b>תגובות</b> ← הורדה בפורמט CSV. לניסיון: <a href="../examples/quiz-sample.csv" download>קובץ דוגמה מומצא</a>.</p>
+  </section>
+
+  <p class="qa-msg" id="msg" role="status" aria-live="polite"></p>
+
+  <section id="out" hidden>
+    <div class="qa-stats" id="stats"></div>
+    <h2 class="qa-h2">סיכום השאלות</h2>
+    <div class="qa-table-wrap"><table class="qa-table" id="summary"></table></div>
+    <details class="qa-explain">
+      <summary>איך מחושב "מבחין"?</summary>
+      <p>מסדרים את הסטודנטים לפי הציון בבוחן, ומשווים בין ה־27% העליונים ל־27% התחתונים. <b>מדד ההבחנה</b> הוא ההפרש באחוז ההצלחה בשאלה בין שתי הקבוצות.
+      שאלה טובה היא שאלה שהחזקים מצליחים בה יותר מהחלשים (הפרש של 30 נקודות אחוז ומעלה). הפרש קטן מ־20 נקודות מסומן <b>לא מבחינה</b>: החזקים טועים בה כמו האחרים, ואולי הניסוח מבלבל או שהתשובה הנכונה שגויה.
+      הפרש שלילי (החלשים מצליחים יותר) מסומן <b>הבחנה הפוכה</b>, וכדאי לבדוק את מפתח התשובות.
+      בכיתה קטנה (פחות מ־20 סטודנטים) המדד לא יציב, ויש להתייחס אליו בזהירות.</p>
+    </details>
+    <h2 class="qa-h2">פירוט לכל שאלה</h2>
+    <div class="qa-legend" aria-hidden="true">
+      <span><i class="sw sw-ok"></i>התשובה הנכונה</span>
+      <span><i class="sw sw-top"></i>המסיח הכי נפוץ</span>
+      <span><i class="sw sw-other"></i>תשובה שגויה אחרת</span>
+      <span><i class="sw sw-blank"></i>לא ענו</span>
+    </div>
+    <div class="qa-cards" id="cards"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>היחידה לקידום איכות ההוראה והלמידה · אוניברסיטת בן-גוריון בנגב · פותח על ידי ד"ר ענבל צרפתי-ברעד</span>
+</footer>
+<script src="quiz.js"></script>
+</body>
+</html>
