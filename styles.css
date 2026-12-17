@@ -114,6 +114,8 @@ a { color: var(--accent-ink); }
   padding: 16px; font-size: .82rem; font-weight: 500; color: var(--muted);
   background: var(--ground); border-top: 1px solid var(--border); text-align: center;
 }
+.site-license { flex-basis: 100%; font-size: .74rem; }
+.site-license a { color: inherit; text-decoration: underline; }
 
 /* ---------- appbar ---------- */
 .appbar {

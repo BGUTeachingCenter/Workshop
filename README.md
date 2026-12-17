@@ -77,3 +77,8 @@ admins/{uid}     { }                          ← קיום המסמך = הרשא
 workshop/config  { openUnits: { <unitId>: bool } }
 progress/{uid}   { answers: {}, checks: {} }
 ```
+
+## רישיון
+
+© 2026 ד"ר ענבל צרפתי-ברעד, היחידה לקידום איכות ההוראה והלמידה, אוניברסיטת בן-גוריון בנגב.
+התכנים והקוד מופצים ברישיון [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.he): מותר להשתמש, לשתף ולעבד לכל מטרה, בתנאי שניתן קרדיט ליוצרת וליחידה. הטקסט המלא: [`LICENSE`](LICENSE).
