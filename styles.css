@@ -114,6 +114,8 @@ a { color: var(--accent-ink); }
   padding: 16px; font-size: .82rem; font-weight: 500; color: var(--muted);
   background: var(--ground); border-top: 1px solid var(--border); text-align: center;
 }
+.site-license { flex-basis: 100%; font-size: .74rem; }
+.site-license a { color: inherit; text-decoration: underline; }
 
 /* ---------- appbar ---------- */
 .appbar {
@@ -277,6 +279,11 @@ button.unit-row-inner:hover { border-color: var(--accent); border-inline-start-c
 .ladder-credit { margin-top: .35em; font-size: .85em; opacity: .85; }
 .ladder-added { margin-top: .9em; padding-top: .8em; border-top: 1px solid rgba(255,255,255,.25); }
 .slide-body u { text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.slide-file { margin: .7em 0; padding: 12px 16px 14px; border-radius: 12px; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.22); display: flex; flex-direction: column; gap: 2px; font-size: .78em; line-height: 1.45; }
+.slide-file b { margin-top: 6px; font-weight: 800; }
+.slide-file b:first-of-type { margin-top: 0; }
+.slide-file span { opacity: .92; }
+.slide-file-name { align-self: flex-start; direction: ltr; font-size: .85em; font-weight: 700; padding: 1px 10px; margin-bottom: 6px; border-radius: 999px; background: rgba(255,255,255,.2); }
 .slide-body code { background: rgba(255,255,255,.18); color: #fff; padding: 1px 7px; border-radius: 5px; direction: ltr; display: inline-block; }
 .workflow { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 8px; margin-top: 6px; }
 .workflow div { display: flex; align-items: center; gap: 8px; min-height: 54px; padding: 9px 11px; border: 1px solid rgba(255,255,255,.28); border-radius: 10px; background: rgba(255,255,255,.1); }
