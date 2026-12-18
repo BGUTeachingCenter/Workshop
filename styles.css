@@ -199,6 +199,10 @@ button.unit-row-inner:hover { border-color: var(--accent); border-inline-start-c
 .b-label { font-weight: 700; font-size: .72rem; letter-spacing: .1em; color: var(--accent-ink); display: block; margin-bottom: 8px; }
 .b-task { background: var(--accent-tint); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); border-radius: var(--radius); padding: 16px 18px; }
 .b-task p { color: var(--heading); font-weight: 600; }
+.b-alert { --note: #9b1c3a; background: #fdf1f3; border: 1px solid color-mix(in srgb, var(--note) 35%, transparent); border-inline-start: 5px solid var(--note); border-radius: var(--radius); padding: 16px 18px; color: var(--heading); }
+.b-alert-label { font-weight: 800; font-size: .8rem; letter-spacing: .08em; color: var(--note); display: block; margin-bottom: 6px; }
+.b-alert b, .b-alert strong { color: var(--note); }
+.b-alert code { background: #fff; color: var(--note); padding: 1px 6px; border-radius: 5px; font-size: .88em; direction: ltr; display: inline-block; }
 .b-reflection { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
 .b-reflection .b-prompt { font-weight: 700; color: var(--heading); font-size: 1.05rem; }
 .b-answer { width: 100%; margin-top: 12px; min-height: 92px; resize: vertical; font: inherit; padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); color: var(--heading); }

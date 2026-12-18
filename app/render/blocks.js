@@ -32,6 +32,14 @@ const copyable = (text, html) => {
 const renderers = {
   text: (b) => el("div", "b-text", b.html),
 
+  // תיבת הדגשה (בורדו) לדברים שחשוב לא לפספס. label לא חובה.
+  alert: (b) => {
+    const n = el("div", "b-alert");
+    if (b.label) n.append(el("span", "b-alert-label", b.label));
+    n.append(el("div", null, b.html));
+    return n;
+  },
+
   task: (b) => {
     const n = el("div", "b-task");
     if (b.label) n.append(el("span", "b-label", b.label));
