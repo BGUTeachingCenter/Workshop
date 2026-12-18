@@ -220,7 +220,6 @@ export default {
       ],
       blocks: [
         { kind: "text", html: "עכשיו נהפוך את ה־repo לאתר חי - קישור ציבורי לשיתוף." },
-        { kind: "text", html: "<b>חשוב לדעת:</b> בחשבון GitHub החינמי, GitHub Pages עובד רק עם repo ציבורי (<b>Public</b>). כלומר, גם הקוד וגם האתר פתוחים לכל העולם - ולכן לא שמים בפרויקט מידע אישי, סיסמאות או נתונים של סטודנטים.<br>ה־repo פרטי? בעמוד <b>Pages</b> תופיע הודעה שצריך לשדרג או להפוך אותו לציבורי. משנים ב־<b>Settings</b> ← <b>General</b> ← בתחתית העמוד <b>Change visibility</b> ← <b>Make public</b>." },
         {
           kind: "steps",
           items: [
@@ -231,6 +230,7 @@ export default {
             "אחרי כדקה ורענון הדף יופיע קישור: <code>https://&lt;שם־החשבון&gt;.github.io/&lt;שם־ה־repo&gt;</code>"
           ]
         },
+        { kind: "text", html: "<b>חשוב לדעת:</b> בחשבון GitHub החינמי, GitHub Pages עובד רק עם repo ציבורי (<b>Public</b>). כלומר, גם הקוד וגם האתר פתוחים לכל העולם - ולכן לא שמים בפרויקט מידע אישי, סיסמאות או נתונים של סטודנטים.<br>ה־repo פרטי? בעמוד <b>Pages</b> תופיע הודעה שצריך לשדרג או להפוך אותו לציבורי. משנים ב־<b>Settings</b> ← <b>General</b> ← בתחתית העמוד <b>Change visibility</b> ← <b>Make public</b>.<br>רוצים שה־repo יישאר פרטי? יש אפשרויות אחרות, כמו Firebase, אבל GitHub הכי פשוט - ולכן אני ממליצה לפתוח שם את האתר הראשון." },
         {
           kind: "selfcheck",
           label: "בדיקה עצמית",
