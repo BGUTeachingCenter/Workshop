@@ -4,8 +4,9 @@ import meeting1 from "./meeting-1.js";
 import meeting2 from "./meeting-2.js";
 import meetingLive from "./meeting-live.js";
 import meeting3 from "./meeting-3.js"; // בסיס הנתונים - מפגש 4
+import meeting4 from "./meeting-4.js"; // AI בתוך האפליקציה - פרק 5 (בונוס)
 
-export const meetings = [meeting0, meeting1, meeting2, meetingLive, meeting3].sort((a, b) => a.order - b.order);
+export const meetings = [meeting0, meeting1, meeting2, meetingLive, meeting3, meeting4].sort((a, b) => a.order - b.order);
 
 // כל בלוק "בדקו את עצמכם" בלי id מקבל מזהה ייחודי לפי היחידה (גם בתוך טאבים).
 // בלי זה כל הבלוקים חולקים מפתח שמירה אחד, וסימון ביחידה אחת מופיע בכל האחרות.
