@@ -1,6 +1,8 @@
 // קונטיינר שקפים (מצגת) לראש היחידה. מכיל שקף אחד או יותר, עם ניווט ביניהם.
 // כל שקף: { title, body }  (body = HTML - פסקאות, רשימות, הדגשות).
 // end (לא חובה): { label, go } - בשקף האחרון כפתור "הבא" הופך לכפתור הזה (למשל "ליחידה הבאה").
+// wrap.step(d) - מעבר שקף קדימה (1) או אחורה (-1), לניווט במקלדת. מחזיר false כשאין לאן לזוז.
+// wrap.toEnd() - קפיצה לשקף האחרון (כשחוזרים אחורה מהיחידה הבאה).
 const el = (tag, cls, html) => {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -16,6 +18,8 @@ export function renderSlides(slides, end) {
 
   let cur = 0;
   const multi = slides.length > 1 || !!end;
+  wrap.step = () => false;
+  wrap.toEnd = () => {};
 
   const draw = () => {
     const s = slides[cur];
@@ -48,6 +52,8 @@ export function renderSlides(slides, end) {
     function go(i) { cur = Math.min(Math.max(i, 0), slides.length - 1); draw(); sync(); }
     prev.addEventListener("click", () => go(cur - 1));
     next.addEventListener("click", () => (cur === slides.length - 1 && end ? end.go() : go(cur + 1)));
+    wrap.toEnd = () => go(slides.length - 1);
+    wrap.step = (d) => { const i = cur + d; if (i < 0 || i > slides.length - 1) return false; go(i); return true; };
 
     footer.append(prev, dots, counter, next);
     wrap.append(footer);

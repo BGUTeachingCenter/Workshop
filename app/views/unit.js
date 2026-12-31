@@ -8,6 +8,22 @@ import { navigate } from "../router.js";
 import { applyMeetingAccent } from "../colors.js";
 import { openMapFor, groupOf, applyOpen } from "../openmap.js";
 
+// ניווט במקלדת: חץ שמאלה = הבא, חץ ימינה = הקודם (כמו כיוון הקריאה בעברית).
+// קודם בין השקפים; בשקף האחרון ממשיכים ליחידה הבאה, ובשקף הראשון חוזרים ליחידה הקודמת.
+// לא פועל בזמן הקלדה בשדה, עם מקשי Ctrl/Alt/Shift, או כשהמילון פתוח.
+let keyNav = null;
+let enterAtEnd = false; // חזרה אחורה ביחידות: היחידה הקודמת נפתחת בשקף האחרון שלה
+document.addEventListener("keydown", (e) => {
+  if (!keyNav || !keyNav.page.isConnected) return;
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const t = e.target;
+  if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  if (document.querySelector(".gloss-drawer.open")) return;
+  e.preventDefault();
+  keyNav.go(e.key === "ArrowLeft" ? 1 : -1);
+});
+
 export async function unitView(unitId) {
   const user = auth.current();
   const unit = findUnit(unitId);
@@ -60,9 +76,17 @@ export async function unitView(unitId) {
   card.append(header);
 
   // בשקף האחרון: "הבא" ממשיך ליחידה הבאה (או חוזר למסע בסוף).
-  if (showSlides) card.append(renderSlides(unit.slides, next
+  const deck = showSlides ? renderSlides(unit.slides, next
     ? { label: "ליחידה הבאה", go: () => navigate("/unit/" + next.id) }
-    : { label: "חזרה למסע", go: () => navigate("/workshop") }));
+    : { label: "חזרה למסע", go: () => navigate("/workshop") }) : null;
+  if (deck) { card.append(deck); if (enterAtEnd) deck.toEnd(); }
+  enterAtEnd = false;
+  keyNav = { page: wrap, go: (d) => {
+    if (deck && deck.step(d)) return;
+    const to = d > 0 ? next : prev;
+    enterAtEnd = d < 0 && !!to;
+    navigate(to ? "/unit/" + to.id : "/workshop");
+  } };
 
   // המנחה חושף/ת את ההנחיה למשתתפים ישירות מהיחידה (מתחת לשקפים, מעל ההנחיה).
   if (user.role === "admin") {
