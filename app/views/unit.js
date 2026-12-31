@@ -9,19 +9,21 @@ import { applyMeetingAccent } from "../colors.js";
 import { openMapFor, groupOf, applyOpen } from "../openmap.js";
 
 // ניווט במקלדת: חץ שמאלה = הבא, חץ ימינה = הקודם (כמו כיוון הקריאה בעברית).
+// גם Page Down = הבא ו־Page Up = הקודם - המקשים ששולחים רוב השלטים למצגות (קליקרים).
 // קודם בין השקפים; בשקף האחרון ממשיכים ליחידה הבאה, ובשקף הראשון חוזרים ליחידה הקודמת.
 // לא פועל בזמן הקלדה בשדה, עם מקשי Ctrl/Alt/Shift, או כשהמילון פתוח.
 let keyNav = null;
 let enterAtEnd = false; // חזרה אחורה ביחידות: היחידה הקודמת נפתחת בשקף האחרון שלה
 document.addEventListener("keydown", (e) => {
   if (!keyNav || !keyNav.page.isConnected) return;
-  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+  const dir = { ArrowLeft: 1, PageDown: 1, ArrowRight: -1, PageUp: -1 }[e.key];
+  if (!dir) return;
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   const t = e.target;
   if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
   if (document.querySelector(".gloss-drawer.open")) return;
   e.preventDefault();
-  keyNav.go(e.key === "ArrowLeft" ? 1 : -1);
+  keyNav.go(dir);
 });
 
 export async function unitView(unitId) {
